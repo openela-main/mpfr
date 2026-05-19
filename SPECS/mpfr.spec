@@ -1,7 +1,7 @@
 Summary: C library for multiple-precision floating-point computations
 Name: mpfr
 Version: 4.2.1
-Release: 5%{?dist}
+Release: 8%{?dist}
 URL: https://www.mpfr.org/
 
 License: LGPL-3.0-or-later
@@ -11,6 +11,10 @@ BuildRequires: make
 BuildRequires: texinfo
 
 Source0: https://www.mpfr.org/%{name}-%{version}/%{name}-%{version}.tar.xz
+
+# fix use of uninitialized value in sin_cos (RHEL-44912)
+# https://gitlab.inria.fr/mpfr/mpfr/-/commit/96295d88fc03795ce6ae03ee2daabf9639fd96cc
+Patch: mpfr-sin_cos-uninit-var.patch
 
 # Upstream post-release patches.  This currently contains:
 #Patch0: https://www.mpfr.org/%%{name}-%%{version}/allpatches
@@ -73,6 +77,7 @@ export LD_LIBRARY_PATH=%{buildroot}%{_libdir}
 
 %files
 %license COPYING COPYING.LESSER
+%dir %{_pkgdocdir}
 %{_pkgdocdir}/NEWS
 %{_pkgdocdir}/README
 %{_libdir}/libmpfr.so.6*
@@ -85,6 +90,7 @@ export LD_LIBRARY_PATH=%{buildroot}%{_libdir}
 
 %files doc
 %license COPYING COPYING.LESSER
+%dir %{_pkgdocdir}
 %{_pkgdocdir}/AUTHORS
 %{_pkgdocdir}/BUGS
 %{_pkgdocdir}/ChangeLog
@@ -95,6 +101,15 @@ export LD_LIBRARY_PATH=%{buildroot}%{_libdir}
 %{_infodir}/mpfr.info*
 
 %changelog
+* Mon Feb 09 2026 Lukáš Zaoral <lzaoral@redhat.com> - 4.2.1-8
+- add /usr/share/doc/mpfr ownership to the main package as well (RHEL-36695)
+
+* Tue Jan 27 2026 Lukáš Zaoral <lzaoral@redhat.com> - 4.2.1-7
+- add /usr/share/doc/mpfr ownership (RHEL-36695)
+
+* Wed Dec 10 2025 Lukáš Zaoral <lzaoral@redhat.com> - 4.2.1-6
+- fix use of uninitialized value in sin_cos (RHEL-44912)
+
 * Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 4.2.1-5
 - Bump release for October 2024 mass rebuild:
   Resolves: RHEL-64018
