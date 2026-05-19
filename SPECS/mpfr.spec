@@ -1,7 +1,7 @@
 Summary: C library for multiple-precision floating-point computations
 Name: mpfr
 Version: 4.1.0
-Release: 7%{?dist}
+Release: 10%{?dist}
 URL: https://www.mpfr.org/
 
 License: LGPLv3+
@@ -20,6 +20,10 @@ Source0: https://www.mpfr.org/%{name}-%{version}/%{name}-%{version}.tar.xz
 # - digamma-interm-zero2.patch
 # - jyn-asympt-interm-zero.patch
 Patch0: https://www.mpfr.org/%{name}-%{version}/allpatches
+
+# fix use of uninitialized value in sin_cos (RHEL-35392)
+# https://gitlab.inria.fr/mpfr/mpfr/-/commit/96295d88fc03795ce6ae03ee2daabf9639fd96cc
+Patch: mpfr-sin_cos-uninit-var.patch
 
 # This can be removed when F32 reaches EOL
 Obsoletes: mpfr3 < 4.0.0
@@ -87,6 +91,7 @@ export LD_LIBRARY_PATH=%{buildroot}%{_libdir}
 
 %files
 %license COPYING COPYING.LESSER
+%dir %{_pkgdocdir}
 %{_pkgdocdir}/BUGS
 %{_pkgdocdir}/NEWS
 %{_pkgdocdir}/PATCHES
@@ -100,6 +105,7 @@ export LD_LIBRARY_PATH=%{buildroot}%{_libdir}
 %{_libdir}/pkgconfig/mpfr.pc
 
 %files doc
+%dir %{_pkgdocdir}
 %{_pkgdocdir}/AUTHORS
 %{_pkgdocdir}/examples
 %{_pkgdocdir}/FAQ.html
@@ -107,6 +113,15 @@ export LD_LIBRARY_PATH=%{buildroot}%{_libdir}
 %{_infodir}/mpfr.info*
 
 %changelog
+* Mon Feb 09 2026 Lukáš Zaoral <lzaoral@redhat.com> - 4.1.0-10
+- add /usr/share/doc/mpfr ownership to the doc subpackage as well (RHEL-36690)
+
+* Tue Jan 27 2026 Lukáš Zaoral <lzaoral@redhat.com> - 4.1.0-9
+- add /usr/share/doc/mpfr ownership (RHEL-36690)
+
+* Wed Dec 10 2025 Lukáš Zaoral <lzaoral@redhat.com> - 4.1.0-8
+- fix use of uninitialized value in sin_cos (RHEL-35392)
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 4.1.0-7
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
